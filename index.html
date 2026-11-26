@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meinders Countdown</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(-45deg,
+                #ff0080,
+                #7928ca,
+                #0070f3,
+                #00dfd8);
+            background-size: 400% 400%;
+            animation: gradient 12s ease infinite;
+            color: white;
+            text-align: center;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        h1 {
+            font-size: 5rem;
+            margin-bottom: 25px;
+            text-shadow: 0 0 20px rgba(0,0,0,0.3);
+        }
+
+        #countdown {
+            font-size: 4rem;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        #message {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+        }
+
+        #link {
+            display: none;
+            padding: 20px 40px;
+            font-size: 2rem;
+            font-weight: bold;
+            text-decoration: none;
+            color: white;
+            background: #00c853;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            transition: 0.3s;
+        }
+
+        #link:hover {
+            transform: scale(1.05);
+            background: #00e676;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 3rem; }
+            #countdown { font-size: 2rem; }
+            #link { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>👑 Meinders Countdown 👑</h1>
+
+        <div id="countdown"></div>
+        <div id="message">Access opens on December 1</div>
+
+        <a id="link"
+           href="https://link.marktplaats.nl/m2470229471"
+           target="_blank"
+           rel="noopener noreferrer">
+            🚀 OPEN THE LINK 🚀
+        </a>
+    </div>
+
+    <script>
+        const targetDate = new Date("2026-12-01T00:00:00");
+
+        const countdown = document.getElementById("countdown");
+        const message = document.getElementById("message");
+        const link = document.getElementById("link");
+
+        function updateCountdown() {
+            const now = new Date();
+            const diff = targetDate - now;
+
+            if (diff <= 0) {
+                countdown.style.display = "none";
+                message.innerHTML = "🎉 The wait is over! 🎉";
+                link.style.display = "inline-block";
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / (1000 * 60)) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            countdown.innerHTML =
+                `${days}d ${hours}h ${minutes}m ${seconds}s`;
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    </script>
+</body>
+</html>
